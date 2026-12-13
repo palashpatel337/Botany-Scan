@@ -1,0 +1,255 @@
+* {
+    -webkit-box-sizing: border-box;
+    -moz-box-sizing: border-box;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #FAF9F6;
+    font-family: "Muli", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 12px;
+    margin: 0;
+    overflow-x: hidden;
+}
+
+#result {
+    font-family: "Muli", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: #696969;
+    left: 840px;
+    bottom: 28px;
+    font-size: 18px;
+    position: fixed;
+    z-index: 10;
+}
+
+button {
+    font-family: "Muli", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.heading {
+    letter-spacing: 1px;
+    color: #013220;
+    font-family: 'Abril Fatface', cursive;
+    font-size: 40px;
+    position: fixed;
+    font-weight: 900;
+    left: 840px;
+    top: 56px;
+    z-index: 10;
+}
+
+.text {
+    font-family: "Muli", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: #696969;
+    top: 160px;
+    left: 840px;
+    font-size: 16px;
+    position: fixed;
+    z-index: 10;
+}
+
+form {
+    border-radius: 24px;
+    filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.16));
+    width: 264px;
+    height: 304px;
+    background-color: #FAF9F6;
+    position: fixed;
+    padding: 40px 40px 40px;
+    top: 240px;
+    left: 840px;
+    border: 1px solid #d4d4d4;
+    z-index: 10;
+}
+
+.img {
+    border-radius: 24px;
+    width: 176px;
+    height: 176px;
+    object-fit: cover;
+    display: block;
+    cursor: pointer;
+}
+
+.imgbox {
+    transition: box-shadow .3s;
+    border-radius: 24px;
+    border: 1px solid #696969;
+    width: 176px;
+    height: 176px;
+    text-align: center;
+    position: relative;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.middle {
+    transition: .5s ease;
+    opacity: 0;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    -ms-transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+
+.imgbox:hover .img {
+    opacity: 0.3;
+}
+
+.imgbox:hover .middle {
+    opacity: 1;
+}
+
+.add {
+    background: #013220;
+    font-family: "Muli", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 12px;
+    text-align: center;
+    width: 100px;
+    height: 34px;
+    line-height: 34px;
+    color: #fff;
+    letter-spacing: 1px;
+    border-radius: 4px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+}
+
+.middle input[type="file"] {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.inner {
+    position: fixed;
+    width: 348px;
+}
+
+#right {
+    border-radius: 0% 60% 50% 0%;
+    height: 100vh;
+    width: auto;
+    max-width: 50vw;
+    object-fit: cover;
+    box-shadow: 0 40px 40px rgba(0, 0, 0, 1), 0 40px 40px rgba(0, 0, 0, 1);
+    position: fixed;
+    left: 0;
+    top: 0;
+}
+
+button {
+    border: none;
+    width: 100%;
+    height: 45px;
+    margin-top: 24px;
+    margin-bottom: 24px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    background: #013220;
+    color: #fff;
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 2px;
+    transition: all 0.5s;
+    position: relative;
+    overflow: hidden;
+}
+
+button span {
+    position: relative;
+    z-index: 2;
+}
+
+button:before,
+button:after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    background-color: rgba(0, 128, 0, 0.3);
+    -webkit-transition: all 0.3s;
+    -moz-transition: all 0.3s;
+    -o-transition: all 0.3s;
+    transition: all 0.3s;
+    -webkit-transform: translate(-100%, 0);
+    transform: translate(-100%, 0);
+    -webkit-transition-timing-function: cubic-bezier(0.75, 0, 0.125, 1);
+    transition-timing-function: cubic-bezier(0.75, 0, 0.125, 1);
+}
+
+button:after {
+    -webkit-transition-delay: 0.2s;
+    transition-delay: 0.2s;
+}
+
+button:hover:before,
+button:hover:after {
+    -webkit-transform: translate(0, 0);
+    transform: translate(0, 0);
+}
+
+/* Responsiveness on screens where left: 840px would overflow */
+@media (max-width: 1300px) {
+    .heading {
+        left: 54%;
+        font-size: 32px;
+    }
+    .text {
+        left: 54%;
+        font-size: 14px;
+        top: 140px;
+    }
+    form {
+        left: 54%;
+        top: 210px;
+    }
+    #result {
+        left: 54%;
+        bottom: 20px;
+    }
+}
+
+@media (max-width: 850px) {
+    #right {
+        display: none;
+    }
+    .heading {
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 28px;
+        text-align: center;
+        width: 100%;
+        top: 20px;
+    }
+    .text {
+        left: 50%;
+        transform: translateX(-50%);
+        text-align: center;
+        width: 90%;
+        top: 90px;
+    }
+    form {
+        left: 50%;
+        transform: translateX(-50%);
+        top: 150px;
+    }
+    #result {
+        left: 50%;
+        transform: translateX(-50%);
+        text-align: center;
+        width: 90%;
+        bottom: 40px;
+    }
+}

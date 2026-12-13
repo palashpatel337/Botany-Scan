@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plant Disease Detector & Treatment Advisor</title>
+    <meta name="description" content="AI-powered plant leaf disease detection, symptom analysis, organic remedies, and chemical treatment guidelines across 38 crop conditions.">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="icon" href="/static/samples/logo.png" type="image/png">
+</head>
+<body>
+
+    <!-- Navigation Header -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="brand">
+                <div class="brand-icon">🌿</div>
+                <div class="brand-text">
+                    <h1>Plant Disease Detector</h1>
+                    <span>Deep Learning Agricultural Diagnostics</span>
+                </div>
+            </a>
+            <div class="nav-actions">
+                <div class="status-badge" id="systemStatusBadge">
+                    <span class="status-dot"></span>
+                    <span>38 Conditions • PyTorch AI</span>
+                </div>
+                <button class="btn-nav" id="openLibraryBtn">
+                    📖 Disease Encyclopedia
+                </button>
+                <a href="/docs" target="_blank" class="btn-nav">
+                    ⚡ API Docs
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Wrapper -->
+    <main class="main-wrapper">
+        
+        <!-- Hero Introduction -->
+        <section class="hero">
+            <span class="hero-tag">Intelligent Plant Pathology</span>
+            <h2>Instant Crop Disease Detection & Care</h2>
+            <p>Upload a photo of an affected plant leaf or snap a picture with your camera. Our neural network analyzes symptoms and recommends organic and chemical treatments.</p>
+        </section>
+
+        <!-- Two Column Interactive Layout -->
+        <div class="app-grid">
+            
+            <!-- Left Column: Input & Samples -->
+            <div class="card upload-card">
+                <div class="card-header">
+                    <h3>📷 Leaf Image Input</h3>
+                    <button class="btn-nav" id="startCameraBtn" title="Capture from webcam">
+                        📹 Open Camera
+                    </button>
+                </div>
+                <div class="card-body">
+                    
+                    <!-- Drag & Drop Zone -->
+                    <div class="dropzone" id="dropzone">
+                        <div class="dropzone-icon">🌱</div>
+                        <div class="dropzone-title">Click to upload or drag & drop a leaf image</div>
+                        <div class="dropzone-sub">Supports JPEG, PNG, WEBP (Max 20MB)</div>
+                        <input type="file" id="fileInput" accept="image/*" style="display: none;">
+                    </div>
+
+                    <!-- Live Camera Feed (Hidden initially) -->
+                    <div class="camera-box" id="cameraBox">
+                        <video id="cameraVideo" autoplay playsinline></video>
+                        <div class="camera-controls">
+                            <button class="btn btn-primary" id="captureBtn">📸 Take Snapshot</button>
+                            <button class="btn btn-outline" id="closeCameraBtn">Cancel</button>
+                        </div>
+                    </div>
+
+                    <!-- Image Preview (Hidden initially) -->
+                    <div class="preview-container" id="previewContainer">
+                        <img id="previewImage" src="" alt="Selected leaf preview">
+                        <div class="preview-overlay">
+                            <button class="btn-circle" id="removeImageBtn" title="Remove image">✕</button>
+                        </div>
+                    </div>
+
+                    <!-- Action Button -->
+                    <div class="btn-row">
+                        <button class="btn btn-primary" id="analyzeBtn" disabled>
+                            🔍 Analyze Leaf Health
+                        </button>
+                    </div>
+
+                    <!-- Sample Gallery -->
+                    <div class="sample-section">
+                        <div class="sample-title">Or Try A Pre-Loaded Sample:</div>
+                        <div class="sample-grid" id="sampleGrid">
+                            <!-- Populated dynamically via JS -->
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Right Column: Results & Treatment -->
+            <div class="card result-card">
+                <div class="card-header">
+                    <h3>🔬 Diagnostic Assessment</h3>
+                </div>
+                <div class="card-body">
+
+                    <!-- Empty Placeholder State -->
+                    <div class="empty-state" id="emptyState">
+                        <div class="empty-state-icon">🍃</div>
+                        <h4>Ready for Leaf Analysis</h4>
+                        <p>Upload a leaf image or select a sample from the left panel to generate a full diagnostic report.</p>
+                    </div>
+
+                    <!-- Loading State -->
+                    <div class="loading-state" id="loadingState">
+                        <div class="spinner"></div>
+                        <p>Analyzing leaf features...</p>
+                        <div class="loading-sub">Evaluating neural network across 38 disease classes</div>
+                    </div>
+
+                    <!-- Active Result State (Hidden initially) -->
+                    <div class="result-content" id="resultContent">
+                        
+                        <!-- Top Result Banner -->
+                        <div class="result-banner" id="resultBanner">
+                            <div class="banner-icon" id="bannerIcon">⚠️</div>
+                            <div class="banner-details">
+                                <span class="badge-status" id="bannerStatus">Disease Detected</span>
+                                <h3 class="diagnosis-title" id="diagnosisTitle">Tomato: Early Blight</h3>
+                                <div class="pathogen-text" id="pathogenText">Pathogen: Alternaria solani</div>
+                            </div>
+                        </div>
+
+                        <!-- Key Metrics -->
+                        <div class="metric-row">
+                            <div class="metric-chip">
+                                <div class="metric-label">Host Crop</div>
+                                <div class="metric-val" id="metricCrop">Tomato</div>
+                            </div>
+                            <div class="metric-chip">
+                                <div class="metric-label">Confidence</div>
+                                <div class="metric-val" id="metricConfidence">98.5%</div>
+                            </div>
+                            <div class="metric-chip">
+                                <div class="metric-label">Severity</div>
+                                <div class="metric-val" id="metricSeverity">High</div>
+                            </div>
+                            <div class="metric-chip">
+                                <div class="metric-label">Latency</div>
+                                <div class="metric-val" id="metricTime">32 ms</div>
+                            </div>
+                        </div>
+
+                        <!-- Top Predictions Breakdown -->
+                        <div class="top-candidates-section">
+                            <div class="chart-title">
+                                <span>Top Prediction Probabilities</span>
+                                <span style="font-weight: normal; font-size: 0.75rem;">Model: MobileNetV2</span>
+                            </div>
+                            <div id="topCandidatesContainer">
+                                <!-- Populated dynamically -->
+                            </div>
+                        </div>
+
+                        <!-- Advice & Treatment Tabs -->
+                        <div class="tabs">
+                            <button class="tab-btn active" data-tab="overview">Overview</button>
+                            <button class="tab-btn" data-tab="organic">🌿 Organic Care</button>
+                            <button class="tab-btn" data-tab="chemical">🧪 Chemical Treatment</button>
+                            <button class="tab-btn" data-tab="prevention">🛡️ Prevention</button>
+                        </div>
+
+                        <!-- Tab 1: Overview -->
+                        <div class="tab-content active" id="overview">
+                            <p id="overviewText" style="font-size: 0.9rem; color: var(--slate-700); margin-bottom: 0.75rem;"></p>
+                            <h5 style="font-size: 0.85rem; font-weight: 700; color: var(--slate-700); margin-bottom: 0.4rem;">Observed Symptoms:</h5>
+                            <ul class="advice-list" id="symptomsList"></ul>
+                        </div>
+
+                        <!-- Tab 2: Organic -->
+                        <div class="tab-content" id="organic">
+                            <ul class="advice-list" id="organicList"></ul>
+                        </div>
+
+                        <!-- Tab 3: Chemical -->
+                        <div class="tab-content" id="chemical">
+                            <ul class="advice-list" id="chemicalList"></ul>
+                        </div>
+
+                        <!-- Tab 4: Prevention -->
+                        <div class="tab-content" id="prevention">
+                            <ul class="advice-list" id="preventionList"></ul>
+                        </div>
+
+                        <!-- Print / Export Action -->
+                        <div class="report-action">
+                            <button class="btn btn-outline" id="printReportBtn">
+                                🖨️ Print / Save PDF Report
+                            </button>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Disease Library / Encyclopedia Modal -->
+    <div class="modal" id="libraryModal">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h3>📖 Plant Disease Encyclopedia (38 Classes)</h3>
+                <button class="btn-circle" id="closeLibraryBtn">✕</button>
+            </div>
+            <div class="modal-body">
+                <input type="text" class="search-input" id="librarySearch" placeholder="Search disease, crop, or symptoms (e.g., Blight, Apple, Rust)...">
+                
+                <div class="crop-filter-chips" id="cropFiltersContainer">
+                    <!-- Filter chips populated via JS -->
+                </div>
+
+                <div class="library-grid" id="libraryGrid">
+                    <!-- Cards populated via JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>
+                <strong>Plant Disease Detector</strong> &bull; Powered by PyTorch, MobileNetV2 & FastAPI &bull; Compatible with Python 3.14
+            </p>
+            <p style="margin-top: 0.35rem; font-size: 0.8rem;">
+                Trained on the <a href="https://arxiv.org/abs/1511.08060" target="_blank">PlantVillage Dataset</a> &bull; Created by <a href="https://github.com/imskr" target="_blank">Shubham Kumar</a> & contributors
+            </p>
+        </div>
+    </footer>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

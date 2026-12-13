@@ -1,0 +1,63 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv/
+
+# IDE / Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Environment & secrets
+.env
+.env.*
+
+# Logs & caches
+*.log
+.pytest_cache/
+.mypy_cache/
+
+# Local runtime / mock data & temporary test downloads
+.postgres-data/
+.s3-mock-data/
+test_leaves/
+
+# Large model weights (downloaded on demand via Hugging Face cache)
+*.pkl
+*.bin
+*.safetensors
+*.pt
+*.pth
